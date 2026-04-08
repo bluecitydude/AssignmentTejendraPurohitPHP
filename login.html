@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Login</title>
+</head>
+<body>
+    <div style="text-align: center;">
+        <form>
+            <label>Email:</label>
+            <input style="width: 30%;" type="email" name="email" id="email"><br>
+
+            <label>Password:</label>
+            <input type="password" style="width: 30%;" id="password">
+            
+            <br>
+            <button type="button" id="login">Login</button>
+            <p>New User? <a href="signup.html" >Sign up</a></p>
+            <p id="message"></p>
+        </form>
+    </div>
+    
+</body>
+<script>
+    $("#login").on('click',function(){
+        const data={
+            email:$('#email').val(),
+            password:$("#password").val()
+        };
+
+        $.ajax({
+            url:'users/loginUser.php',
+            type:'POST',
+            data:data,
+            dataType:'json',
+            success:function(response){
+                if(response.status==='success'){
+                    $("#message").text("Login Successfull, .....redirecting");
+                    $("#message").css("color","green");
+                    setTimeout(function(){
+                        window.location.href="index.php";
+                    },3000);
+
+                }
+            },
+            error:function(err){
+              $("#message").text("Error")  
+             $("#message").css('color','red');
+             console.log(err.responseText);
+            }
+        });
+
+    });
+
+</script>
+</html>

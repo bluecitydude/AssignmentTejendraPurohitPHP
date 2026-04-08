@@ -1,0 +1,30 @@
+Tejendra here,
+
+Thank you for providing me with the opportunity to work on this assignment and demonstrate my skills.
+
+I sincerely apologize for the delay in submitting my work. I appreciate your patience and understanding.
+
+**Summary of my work:**
+
+* Implemented the system using OOP principles
+* Maintained proper documentation to ensure code readability
+* Included exception handling and error handling to enhance user experience
+
+**Key learnings from this assignment:**
+
+* This was my first hands-on experience with AJAX and jQuery, which I implemented while learning
+* Strengthened my understanding of writing secure and structured backend logic
+* Gained practical experience in implementing captcha verification
+
+**Use of AI:**
+
+* Assisted in writing DocBlocks documentation
+* Helped with captcha implementation
+* Minor support in debugging
+
+I have attached the complete source code and database file as requested. I look forward to your feedback.
+
+Thank you once again for this opportunity.
+
+Sincerely,
+Tejendra Purohit

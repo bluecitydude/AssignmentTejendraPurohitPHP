@@ -1,0 +1,156 @@
+<!--
+/**
+ * Sign Up Form with User Registration and CAPTCHA Verification
+ * 
+ * Handles user registration with the following features:
+ * - User form input collection (name, email, phone, password)
+ * - CAPTCHA verification before registration
+ * - Password validation (minimum 8 characters)
+ * - AJAX-based form submission
+ * - Real-time error handling and success feedback
+ * 
+ * @file signup.html
+ * @version 1.0
+ * @author tejendra
+ */
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Sign Up</title>
+</head>
+<body>
+        <div style="text-align: center;">
+            <form>
+                <label>First Name</label><br>
+                <input type="text" name="first_name" id="first_name" placeholder="Enter your first name"><br>
+
+                
+                <label>Last Name</label><br>
+                <input type="text" name="last_name" id="last_name" placeholder="Enter your last name"><br>
+
+                
+                <label>Phone Number</label><br>
+                <input type="text" name="country_code" id="country_code" maxlength="4" placeholder="country code"> 
+                <input type="number" name="phone" id="phone" maxlength="15" min="00000000000" placeholder="Enter your number"><br>
+
+                
+                <label>Email</label><br>
+                <input style="width: 30%;" type="email" name="email" id="email" placeholder="Enter your email"><br>
+                 
+                <label>Password</label><br>
+                <input type="Password" name="Password" id="password" placeholder="Enter your Password"><br>
+
+                <label>Verify Captcha</label><br>
+                
+                <img id="captcha_image" src="captcha.php" alt="Captcha" style="border: 1px solid #ccc; margin: 10px 0;"><br>
+                
+                <input type="text" name="captcha" id="captcha" placeholder="Enter captcha code" maxlength="5"><br>
+                
+                <button type="button" id="verify_captcha" style="margin: 5px;">Verify Captcha</button>
+                
+                <button type="button" id="refresh_captcha" style="margin: 5px;">Refresh Captcha</button><br>
+                
+                <P id="captcha_message" style="color: red; margin: 10px 0;"></P>
+
+                <button type="button" id="register" disabled>Register</button>
+                
+                
+                
+                <p>Already Registered?<a href="login.html">Login</a></p>
+                <P id="message">
+
+                </P>
+                 
+            </form>
+        </div>
+</body>
+<script>
+
+    /**
+     * Verify CAPTCHA
+     * Validates user-entered CAPTCHA code against server session
+     * On success: Enables Register button and disables CAPTCHA input
+     * On failure: Shows error message and keeps Register button disabled
+     * @author AI
+     */
+    $("#verify_captcha").on("click", function(){
+        const captchaCode = $("#captcha").val();
+        
+        if(!captchaCode){
+            $("#captcha_message").text("Please enter captcha code").css("color", "red");
+            return;
+        }
+
+        $.ajax({
+            url: "verifyCaptcha.php",
+            type: 'POST',
+            data: {captcha: captchaCode},
+            dataType: 'json',
+            success: function(response){
+                if(response.status === "success"){
+                    $("#captcha_message").text("Captcha verified successfully!").css("color", "green");
+                    $("#register").prop("disabled", false);
+                    $("#captcha").prop("disabled", true);
+                    $("#verify_captcha").prop("disabled", true);
+                } else {
+                    $("#captcha_message").text(response.message).css("color", "red");
+                    $("#register").prop("disabled", true);
+                }
+            },
+            error: function(err){
+                $("#captcha_message").text("Error verifying captcha").css("color", "red");
+                $("#register").prop("disabled", true);
+            }
+        });
+    });
+
+    // Refresh Captcha
+    $("#refresh_captcha").on("click", function(){
+        $("#captcha_image").attr("src", "captcha.php?" + new Date().getTime());
+        $("#captcha").val("");
+        $("#captcha_message").text("");
+        $("#register").prop("disabled", true);
+        $("#captcha").prop("disabled", false);
+        $("#verify_captcha").prop("disabled", false);
+    });
+
+    // Register
+    $("#register").on("click", function(){
+        const user={
+                    first_name:$("#first_name").val(),
+                    last_name:$("#last_name").val(),
+                    country_code:$("#country_code").val(),
+                    phone:$("#phone").val(),
+                    email:$("#email").val(),
+                    password:$("#password").val()
+    };
+    if(length(user.password)>=8){
+        $.ajax({
+            url:"users/signUpUser.php",
+            type:'POST',
+            data:user,
+            dataType:'json',
+            success:function(response){
+                if(response.status === "success"){
+                    $('#message').text("Registration Successful");
+                    setTimeout(function(){
+                        window.location.href = "login.html";
+                    }, 3000);
+                }
+            },
+            error:function(err){
+                console.log(err.responseText);
+                $('#message').text("Email already exist");
+            }
+        })
+    }else{
+        $("#message").text("password should be more than 8 characters long");
+    }
+    });
+</script>
+</html>
